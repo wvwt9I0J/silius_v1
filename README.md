@@ -1,321 +1,144 @@
-# 🌐 Silius Community Platform
+# Silius Community Platform
 
 > **v1.0.0 — Community Edition**  
-> Gençleri fiziksel etkinlikler etrafında buluşturan, mobil öncelikli sosyal topluluk platformu.
-> https://silius-v1.vercel.app/#/
+> Live Demo: [silius-v1.vercel.app](https://silius-v1.vercel.app/#/)
 
----
+Silius is a mobile-first social community platform built to connect young adults (18–30) around real-world events ("vibes"), friend networks, and live QR check-ins. From quiet coffee meetups to beach sessions and club nights, users can create, discover, and join local gatherings without algorithmic feeds getting in the way.
 
-## 📖 Proje Hakkında
+## Core Features
 
-Silius; Muğla bölgesindeki 18–30 yaş arası gençlere yönelik geliştirilmiş, dijital ve gerçek dünya deneyimlerini **"vibe"** (etkinlik), arkadaşlık ağları, QR check-in ve topluluk etkileşimi üzerinden birleştiren modern bir sosyal platformdur.
+### Authentication & Privacy
+- Email/password registration and login via Supabase Auth
+- One-click Google OAuth 2.0 sign-in
+- Mandatory KVKK consent flow (Turkish data privacy compliance)
+- Session-storage authentication (expires when the browser closes)
+- Hidden admin portal entry (triple-click the brand logo)
 
-Kullanıcılar; sessiz bir kahve buluşmasından gece kulübü partisine kadar her türlü etkinliği oluşturabilir, keşfedebilir ve katılabilir. Platform algoritma baskısı olmadan arkadaşlık ve bağlantı kurma üzerine inşa edilmiştir.
+### Vibe (Event) System
+- 8 event categories: `Club`, `Rave`, `Beach`, `House`, `Street`, `Pub`, `Coffee`, `Other`
+- Event creation with title, description, map location picker, date, cover image, and category
+- Daily rate limit of 3 created events per user
+- Multi-photo event gallery uploads
+- Live attendee count, real-time check-in counter, and nested event comments/replies
 
----
+### QR Check-In & Vibe Score
+- Unique QR code generated for every event (`react-qr-code`)
+- In-browser camera QR scanning (`html5-qrcode`) for instant check-ins
+- Community reputation score calculated from participation:
 
-## 🚀 Özellikler
-
-### 👤 Kimlik Doğrulama
-- E-posta / Şifre ile kayıt ve giriş
-- Google OAuth 2.0 ile tek tıkla sosyal giriş
-- Zorunlu KVKK onayı (Türkiye veri gizliliği uyumluluğu)
-- Session Storage tabanlı oturum (tarayıcı kapandığında sona erer)
-- Gizli admin paneli erişimi (logoya 3 kez tıklama)
-
-### 🎉 Vibe (Etkinlik) Sistemi
-- 8 kategori: Club, Rave, Beach, House, Street, Pub, Coffee, Other
-- Etkinlik oluşturma (başlık, açıklama, konum, tarih, görsel, kategori)
-- Harita destekli konum seçici
-- Günlük 3 vibe oluşturma limiti
-- Etkinlik galerisi (çoklu fotoğraf yükleme)
-- Katılımcı sayısı ve canlı check-in sayacı
-- Etkinlik yorumları, yanıtlar ve iç içe yorum sistemi
-
-### 📱 QR Check-in Sistemi
-- Her etkinlik için benzersiz QR kod oluşturma
-- Kamera ile QR kod tarama ve check-in
-- Canlı (live) katılımcı sayısı (real-time)
-- Check-in başına vibe puanı kazanma
-
-### 🏆 Vibe Skoru
-Kullanıcıların platform katkılarını ölçen itibar sistemi:
-
-```
-Vibe Skoru = (Oluşturulan Etkinlik × 10) + (Katıldığı Etkinlik × 5) + (Geçirilen Süre / 50)
+```text
+Vibe Score = (Events Created * 10) + (Events Attended * 5) + (Time Spent / 50)
 ```
 
-### 👥 Sosyal Özellikler
-- Tek yönlü arkadaşlık sistemi (Twitter modeli)
-- Kullanıcı keşfetme ve profil görüntüleme
-- Arkadaş ekleme / çıkarma
-- Kimler beni ekledi görünümü
+### Social Graph & Admin CMS
+- One-way follow/friend system, user discovery, and profile pages
+- Admin dashboard for user roles, user/IP banning, and event moderation
+- Built-in dynamic CMS supporting 20+ modular block types (`text`, `heading`, `image`, `button`, `spacer`, `card`, `hero`, `grid`, `video`, `divider`, `accordion`, `tabs`, `gallery`, `testimonial`, `pricing`, `feature`, `cta`, `social`, `html`, `embed`)
 
-### 🛡️ Admin Paneli
-- Kullanıcı yönetimi (rol değiştirme, silme)
-- Kullanıcı ve IP banlama sistemi
-- Etkinlik moderasyonu
-- CMS: Dinamik sayfa ve modül editörü
-- Platform istatistikleri
+## Tech Stack
 
-### 📝 CMS (İçerik Yönetim Sistemi)
-21 farklı modül tipi destekler: `text`, `heading`, `image`, `button`, `spacer`, `card`, `hero`, `grid`, `video`, `divider`, `accordion`, `tabs`, `gallery`, `testimonial`, `pricing`, `feature`, `cta`, `social`, `html`, `embed`
+| Layer | Technology | Version |
+| :--- | :--- | :--- |
+| Frontend | React + TypeScript | 19.2.3 / 5.8.2 |
+| Build Tool | Vite | 6.2.0 |
+| Styling | Tailwind CSS | 4.1.18 |
+| Routing | React Router DOM | 7.11.0 |
+| Backend & Database | Supabase (PostgreSQL + Auth) | 2.39.0 |
+| QR Generation & Scanning | `react-qr-code` + `html5-qrcode` | 2.0.18 / 2.3.8 |
+| Icons & Notifications | `lucide-react` + `react-hot-toast` | 0.562.0 / 2.6.0 |
+| Production Serving | Docker + Nginx | Node 20 / Nginx 1.27 |
 
----
+## Project Structure
 
-## 🏗️ Teknoloji Yığını
-
-| Katman | Teknoloji | Versiyon |
-|--------|-----------|---------|
-| **Frontend Framework** | React | 19.2.3 |
-| **Dil** | TypeScript | 5.8.2 |
-| **Build Tool** | Vite | 6.2.0 |
-| **CSS Framework** | Tailwind CSS | 4.1.18 |
-| **Routing** | React Router DOM | 7.11.0 |
-| **Backend / DB** | Supabase (PostgreSQL) | 2.39.0 |
-| **Auth** | Supabase Auth + Google OAuth | — |
-| **QR Kod** | react-qr-code + html5-qrcode | 2.0.18 / 2.3.8 |
-| **İkonlar** | Lucide React | 0.562.0 |
-| **Bildirimler** | React Hot Toast | 2.6.0 |
-| **Web Sunucu** | Nginx | 1.27 |
-| **Container** | Docker + Docker Compose | — |
-| **Node Build** | Node.js | 20 |
-
----
-
-## 📁 Proje Yapısı
-
-```
-silius-community-platform/
-├── App.tsx                    # Ana router ve layout
-├── index.tsx                  # Uygulama giriş noktası & OAuth callback
-├── database.ts                # Tüm veritabanı operasyonları (45+ metod)
-├── types.ts                   # TypeScript arayüzleri
-├── vite.config.ts             # Vite build yapılandırması
-├── tailwind.config.js         # Tailwind tema ayarları
-│
-├── lib/
-│   └── supabase.ts            # Supabase istemci başlatma
-│
-├── context/
-│   ├── AuthContext.tsx        # Kimlik doğrulama & kullanıcı state
-│   └── ThemeContext.tsx       # Karanlık/Aydınlık mod state
-│
-├── components/
-│   ├── Navbar.tsx             # Alt navigasyon çubuğu
-│   ├── BanScreen.tsx          # Ban bildirim ekranı
-│   ├── LocationPicker.tsx     # Harita tabanlı konum seçici
-│   ├── MapDisplay.tsx         # Konum gösterim bileşeni
-│   └── VideoBackground.tsx    # Video arka plan efektleri
-│
-├── pages/
-│   ├── Landing.tsx            # Karşılama sayfası
-│   ├── Auth.tsx               # Giriş / Kayıt
-│   ├── ProfileSetup.tsx       # İlk giriş profil tamamlama
-│   ├── Home.tsx               # Etkinlik akışı & vibe oluşturma
-│   ├── EventDetail.tsx        # Etkinlik detayı & katılım
-│   ├── Profile.tsx            # Kullanıcı profili & istatistikler
-│   ├── Friends.tsx            # Arkadaş yönetimi
-│   ├── Users.tsx              # Kullanıcı keşif sayfası
-│   ├── MyQR.tsx               # QR kodlarım
-│   ├── CheckInPage.tsx        # QR check-in sayfası
-│   ├── Vibeler.tsx            # Platform canlı istatistikleri
-│   ├── Topluluk.tsx           # Topluluk & sponsor bilgisi
-│   ├── Mekanlar.tsx           # Popüler mekanlar dizini
-│   ├── CMSPageView.tsx        # Dinamik CMS sayfa görüntüleyici
-│   ├── About.tsx              # Hakkında
-│   ├── Contact.tsx            # İletişim
-│   ├── Security.tsx           # Güvenlik & gizlilik
-│   ├── Admin.tsx              # Admin panel dashboard
-│   └── admin/
-│       ├── AdminUsers.tsx     # Kullanıcı yönetim paneli
-│       ├── AdminVibes.tsx     # Etkinlik yönetim paneli
-│       ├── AdminPages.tsx     # CMS sayfa yönetimi
-│       ├── AdminBans.tsx      # Ban yönetim arayüzü
-│       └── PageEditor.tsx     # CMS sayfa editörü
-│
-├── data/
-│   └── venues.ts              # Statik mekan verileri
-│
-├── Dockerfile                 # Çok aşamalı Docker build
-├── docker-compose.yml         # Docker Compose yapılandırması
-└── nginx.conf                 # Nginx SPA routing yapılandırması
+```text
+silius_v1/
+├── App.tsx                     # Root router and layout shell
+├── index.tsx                   # Entry point & OAuth callback handler
+├── database.ts / db.ts         # Supabase data access layer
+├── types.ts                    # Shared TypeScript interfaces
+├── components/                 # Navbar, BanScreen, LocationPicker, MapDisplay, VideoBackground
+├── context/                    # AuthContext, ThemeContext
+├── data/venues.ts              # Static venue directory data
+├── lib/                        # Supabase client, Google Places & profile helpers
+├── pages/                      # Landing, Auth, Home, EventDetail, Profile, Friends, MyQR, CheckInPage, CMSPageView, Admin
+│   └── admin/                  # AdminUsers, AdminVibes, AdminPages, AdminBans, AdminGallery, PageEditor
+├── complete-database-setup.sql # Base PostgreSQL schema
+├── migration-*.sql             # Incremental database migrations
+├── Dockerfile                  # Multi-stage Node -> Nginx build
+├── docker-compose.yml          # Container orchestration (port 3000 -> 80)
+└── nginx.conf                  # SPA routing configuration
 ```
 
----
+## Database Tables
 
-## 🗄️ Veritabanı Şeması
+| Table | Purpose |
+| :--- | :--- |
+| `users` | User profiles, roles, vibe score, and KVKK consent |
+| `events` | Events ("vibes"), categories, coordinates, and QR tokens |
+| `event_participants` | RSVPs and QR check-in records |
+| `event_gallery` | Uploaded event gallery media |
+| `comments` | Event comments and nested replies |
+| `friends` | One-way friend relationships |
+| `notifications` | User activity notifications |
+| `banned_users` / `banned_ips` | Temporary and permanent moderation bans |
+| `cms_pages` / `cms_modules` | Dynamic CMS pages and modular blocks |
 
-### Tablolar
+## Local Setup
 
-| Tablo | Açıklama |
-|-------|---------|
-| `users` | Kullanıcı profilleri, roller, vibe skoru, KVKK onayı |
-| `events` | Etkinlikler (vibe'lar), kategori, konum, QR kodu |
-| `event_participants` | Katılım ve check-in kayıtları |
-| `event_gallery` | Etkinlik fotoğraf galerileri |
-| `comments` | Etkinlik yorumları ve iç içe yanıtlar |
-| `friends` | Tek yönlü arkadaşlık ilişkileri |
-| `notifications` | Kullanıcı bildirimleri |
-| `banned_users` | Yasaklı kullanıcılar (geçici/kalıcı) |
-| `banned_ips` | Yasaklı IP adresleri |
-| `cms_pages` | Dinamik CMS sayfaları |
-| `cms_modules` | CMS sayfa modülleri |
-
----
-
-## ⚙️ Kurulum
-
-### Gereksinimler
+### Prerequisites
 - Node.js 20+
 - npm 10+
-- Supabase hesabı
+- A Supabase project
 
-### 1. Repo'yu klonla
+### 1. Clone and Install
 
 ```bash
-git clone https://github.com/wvwt9I0Jgh/silius_v1.git
+git clone https://github.com/wvwt9I0J/silius_v1.git
 cd silius_v1
-```
-
-### 2. Bağımlılıkları yükle
-
-```bash
 npm install
 ```
 
-### 3. Ortam değişkenlerini ayarla
+### 2. Configure Environment Variables
 
-Proje kök dizininde `.env` dosyası oluştur:
+Copy `.env.example` to `.env` and fill in your credentials:
 
 ```env
-VITE_SUPABASE_URL=https://PROJE_ID.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJ...
-VITE_SUPABASE_SERVICE_ROLE_KEY=eyJ...
+VITE_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key-here
+
+VITE_GOOGLE_MAPS_API_KEY=your-google-maps-api-key
+VITE_GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+VITE_GOOGLE_OAUTH_REDIRECT_TO=/
+VITE_GOOGLE_OAUTH_CALLBACK_PATH=/auth/google/callback
 ```
 
-> **Not:** Bu değerleri Supabase Dashboard → Settings → API bölümünden alabilirsiniz.
+### 3. Initialize Database
 
-### 4. Veritabanını kur
+Run `complete-database-setup.sql` in your **Supabase SQL Editor**, followed by the incremental `migration-*.sql` files in order (such as `migration-profile-setup.sql`, `migration-add-gender.sql`, `migration-add-kvkk.sql`, `migration-add-location-coords.sql`, `migration-add-checkin.sql`, `migration-event-gallery.sql`, `migration-vibe-score.sql`, `migration-add-pub-category.sql`, `migration-add-coffee-category.sql`).
 
-Supabase Dashboard → SQL Editor'de şu dosyayı çalıştır:
-
-```
-complete-database-setup.sql
-```
-
-Ardından gerekli migration'ları sırayla çalıştır:
-
-```
-migration-profile-setup.sql
-migration-add-gender.sql
-migration-add-kvkk.sql
-migration-add-location-coords.sql
-migration-add-checkin.sql
-migration-event-gallery.sql
-migration-vibe-score.sql
-migration-add-pub-category.sql
-migration-add-coffee-category.sql
-```
-
-### 5. Geliştirme sunucusunu başlat
+### 4. Run Locally
 
 ```bash
-npm run dev
+npm run dev       # Development server
+npm run build     # Production bundle -> dist/
+npm run preview   # Preview production build
 ```
 
-Uygulama `http://localhost:3000` adresinde açılır.
-
----
-
-## 🐳 Docker ile Çalıştırma
+## Docker Deployment
 
 ```bash
 docker-compose up --build
 ```
 
-Uygulama `http://localhost:3000` adresinde çalışır.
+The production Nginx container is served on `http://localhost:3000`.
 
----
+## Cloudflare Pages Deployment
 
-## ☁️ Cloudflare Pages'e Deploy
+1. Connect this repository in **Cloudflare Dashboard -> Workers & Pages -> Create -> Pages**.
+2. Set build command to `npm run build` and output directory to `dist`.
+3. Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and any Google API variables under **Environment Variables**.
+4. Update your **Site URL** and **Redirect URLs** in **Supabase -> Authentication -> URL Configuration**.
 
-### 1. GitHub'a push et
+## License
 
-```bash
-git add .
-git commit -m "deploy"
-git push
-```
-
-### 2. Cloudflare Dashboard
-
-1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages**
-2. **Connect to Git** → GitHub hesabını bağla → Repo'yu seç
-3. Build ayarları:
-
-| Ayar | Değer |
-|------|-------|
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-
-4. **Environment variables** ekle:
-
-| Değişken | Değer |
-|----------|-------|
-| `VITE_SUPABASE_URL` | Supabase proje URL'in |
-| `VITE_SUPABASE_ANON_KEY` | Supabase anon key'in |
-
-5. **Save and Deploy** → Birkaç dakika sonra canlıya alınır.
-
-### 3. Supabase ayarlarını güncelle
-
-Supabase Dashboard → **Authentication → URL Configuration**:
-- **Site URL:** `https://proje-adin.pages.dev`
-- **Redirect URLs:** `https://proje-adin.pages.dev` ekle
-
----
-
-## 🔒 Kullanıcı Rolleri
-
-| Rol | Erişim |
-|-----|--------|
-| **Anonim** | Landing, Auth sayfaları |
-| **Kullanıcı** | Tüm ana özellikler |
-| **Admin** | Admin paneli + tüm kullanıcı özellikleri |
-| **Banlı Kullanıcı** | Yalnızca ban ekranı |
-
----
-
-## 📜 Komutlar
-
-```bash
-npm run dev       # Geliştirme sunucusu (port 3000)
-npm run build     # Production build → dist/
-npm run preview   # Build önizleme
-```
-
----
-
-## 🤝 Katkıda Bulunma
-
-1. Fork'la
-2. Feature branch oluştur (`git checkout -b feature/ozellik-adi`)
-3. Değişikliklerini commit et (`git commit -m 'Yeni özellik ekle'`)
-4. Branch'i push et (`git push origin feature/ozellik-adi`)
-5. Pull Request aç
-
----
-
-## 📄 Lisans
-
-Bu proje **Community Edition** olarak yayınlanmıştır.
-
----
-
-## 🙏 Teşekkürler
-
-- **Sponsor:** [SpeedSmm / Qukpanel](https://github.com/SpeedSmm)
-- **Supabase** — Backend altyapısı için
-- **Cloudflare** — Hosting ve CDN için
-- **Tailwind CSS** — Modern UI sistemi için
+Released under the **Community Edition** terms.
